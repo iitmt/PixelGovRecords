@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="vendor/poppins/poppins.css">
+    <link rel="stylesheet" href="vendor/tajawal/tajawal.css">
+    <link rel="stylesheet" href="vendor/fa/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="hidden">
+    <div class="sheet-wrap" id="sheetView">
+        <div class="sheet-actions" id="actions"></div>
+        <div class="paper" id="paper"></div>
+    </div>
+
+    <div class="archive hidden" id="archiveView">
+        <div class="archive-head">
+            <div class="archive-title"><i class="fa-solid fa-box-archive"></i> <span id="archiveTitle"></span></div>
+            <button class="act ghost" id="archiveClose"></button>
+        </div>
+        <div class="archive-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="archiveQuery" type="text" maxlength="40">
+        </div>
+        <div class="archive-filters" id="archiveFilters"></div>
+        <div class="archive-count" id="archiveCount"></div>
+        <div class="archive-list" id="archiveList"></div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
