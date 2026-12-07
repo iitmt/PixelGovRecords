@@ -1,12 +1,9 @@
-<div align="center">
-
 # PixelGovRecords
 
-أوراق رسمية (آيتمات) لكل وظائف الحكومة: طبي، عدل، شرطة — وتقدر تضيف وظائف من الكونفق
+Official paperwork for government jobs (medical, DOJ, police), where every record is an actual item in your inventory.
+You can add more jobs straight from the config without touching any code.
 
-QBCore · Qbox · ESX
-
-</div>
+Works on QBCore, Qbox and ESX.
 
 | Medical | Police (Copy) |
 |---|---|
@@ -14,31 +11,47 @@ QBCore · Qbox · ESX
 | **DOJ** | **Archive** |
 | ![](docs/doj.png) | ![](docs/archive.png) |
 
-## التوافق
-- QBCore / Qbox / ESX (تلقائي)
-- ox_inventory أو qb-inventory (في **ESX لازم ox_inventory** عشان الميتاداتا)
-- `oxmysql` (للأرشيف)
+## Requirements
 
-## التركيب
-1. `ensure PixelGovRecords` بعد الفريمورك والإنفنتوري.
-2. أضف الآيتمات:
+- QBCore, Qbox or ESX (the script detects which one you're running)
+- ox_inventory or qb-inventory
+  (if you're on ESX you need ox_inventory, the records depend on item metadata)
+- oxmysql for the archive
 
-**ox_inventory** (`data/items.lua`):
+## Installation
+
+Put `ensure PixelGovRecords` in your server.cfg after your framework and inventory, then add the items for whichever inventory you use.
+
+ox_inventory, in `data/items.lua`:
+
 ```lua
 ['medical_records'] = { label = 'Medical Record', weight = 50, stack = false, close = true },
 ['doj_records']     = { label = 'DOJ Record',     weight = 50, stack = false, close = true },
 ['police_records']  = { label = 'Police Report',  weight = 50, stack = false, close = true },
 ```
-**qb-core** (`shared/items.lua`):
+
+qb-core, in `shared/items.lua`:
+
 ```lua
 medical_records = { name = 'medical_records', label = 'Medical Record', weight = 50, type = 'item', image = 'medical_records.png', unique = true, useable = true, shouldClose = true, description = '' },
 doj_records     = { name = 'doj_records',     label = 'DOJ Record',     weight = 50, type = 'item', image = 'doj_records.png',     unique = true, useable = true, shouldClose = true, description = '' },
 police_records  = { name = 'police_records',  label = 'Police Report',  weight = 50, type = 'item', image = 'police_records.png',  unique = true, useable = true, shouldClose = true, description = '' },
 ```
 
-## الكونفق
-- `config/main.lua`: اللغة، `RequireDuty`، `LockMode` (`job` أي واحد بالوظيفة يعدل، `author` الكاتب بس، `none` تنقفل بعد أول حفظ)، `Features`، أمر الأرشيف `/govrecords`.
-- `config/documents.lua`: كل ورقة = آيتم + وظائف + لون + شعار + حقول. لإضافة وظيفة جديدة انسخ بلوك وعدله:
+## Config
+
+There are two files.
+
+`config/main.lua` has the general settings: language, whether players need to be on duty (`RequireDuty`), which features are turned on, and the archive command `/govrecords`.
+
+It also has `LockMode`, which decides who can edit a record after it's written:
+- `job` anyone with the same job can edit it
+- `author` only the person who wrote it
+- `none` the record locks for good after the first save
+
+`config/documents.lua` is where the records themselves are defined. Each one has its own item, allowed jobs, color, logo and fields.
+To add a new job just copy one of the blocks and change it. Here's one for mechanics:
+
 ```lua
 mechanic = {
     item = 'mechanic_records', jobs = { mechanic = 0 }, prefix = 'MEC', color = '#e67e22',
@@ -46,16 +59,15 @@ mechanic = {
     fields = { { id = 'owner', type = 'text', label = { en = 'Owner', ar = 'المالك' }, required = true } },
 }
 ```
-أنواع الحقول: `text`, `number`, `date`, `select`, `textarea`.
 
-## الميزات
-- تعبئة بيانات أقرب شخص (الاسم، الهوية، العمر، فصيلة الدم، الجوال)
-- إعطاء نسخة للقراءة فقط (عليها علامة COPY)
-- رقم ورقة تلقائي + الكاتب + وقت التعديل
-- أرشيف بالداتابيس مع بحث (`/govrecords`)
-- وصف الآيتم يعرض تفاصيل الورقة في ox_inventory
+Field types you can use: `text` `number` `date` `select` `textarea`
 
----
+Don't forget to add the new item to your inventory as well.
 
-## English
-Configurable government paper records as items (medical, DOJ, police; add any job in `config/documents.lua`). QBCore/Qbox/ESX, ox or qb inventory (ESX requires ox_inventory). Features: autofill from nearest player, read-only copies, auto numbering, DB archive (`/govrecords`). Add the three items above, then `ensure PixelGovRecords`.
+## What it does
+
+- Fills in the nearest player's info for you (name, ID, age, blood type, phone number)
+- Lets you hand someone a copy of a record. Copies are read-only and stamped with COPY
+- Every record gets its own number, and it saves who wrote it and when it was last edited
+- All records are stored in the database and you can search through them with `/govrecords`
+- On ox_inventory, hovering over the item shows a quick summary of the record in its description
