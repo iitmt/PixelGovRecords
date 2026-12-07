@@ -4,7 +4,15 @@ Config = {}
 --  PixelGovRecords - General settings / الإعدادات العامة
 -- ===================================================================
 
+Config.Framework = 'auto'          -- 'auto' | 'qb' | 'qbx' | 'esx'
+Config.Inventory = 'auto'          -- 'auto' | 'ox_inventory' | 'framework'  (ESX needs ox_inventory for item data)
 Config.Locale = 'en'               -- UI language for buttons and messages: 'en' | 'ar'
+
+-- ESX duty handling (same as PixelGovApps)
+Config.ESX = {
+    DutyMode = 'always',           -- 'always' | 'prefix'
+    OffDutyPrefix = 'off',
+}
 
 Config.RequireDuty = false          -- staff must be on duty to write/edit documents
 
