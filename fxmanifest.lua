@@ -4,7 +4,7 @@ lua54 'yes'
 
 name 'PixelGovRecords'
 author 'Pixel RP'
-description 'Government paper records for every job: medical, DOJ, police (QBCore)'
+description 'Government paper records for every job: medical, DOJ, police (QB / QBX / ESX)'
 version '1.0.0'
 
 ui_page 'html/index.html'
@@ -30,7 +30,9 @@ files {
     'html/vendor/**/*',
 }
 
-dependencies {
-    'qb-core',
-    'oxmysql',
+dependency 'oxmysql'
+
+escrow_ignore {
+    'config/*.lua',
+    'bridge/*.lua',
 }
