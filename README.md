@@ -21,8 +21,7 @@ QBCore · Qbox · ESX
 
 ## التركيب
 1. `ensure PixelGovRecords` بعد الفريمورك والإنفنتوري.
-2. احذف `PixelDojRecords` و `PixelMedicalRecords` (هذا يغني عنهم و**يقرأ الأوراق القديمة** تلقائياً).
-3. أضف الآيتمات:
+2. أضف الآيتمات:
 
 **ox_inventory** (`data/items.lua`):
 ```lua
@@ -59,4 +58,4 @@ mechanic = {
 ---
 
 ## English
-Configurable government paper records as items (medical, DOJ, police; add any job in `config/documents.lua`). QBCore/Qbox/ESX, ox or qb inventory (ESX requires ox_inventory). Features: autofill from nearest player, read-only copies, auto numbering, DB archive (`/govrecords`), legacy PixelDojRecords/PixelMedicalRecords metadata is read automatically. Add the three items above, then `ensure PixelGovRecords`.
+Configurable government paper records as items (medical, DOJ, police; add any job in `config/documents.lua`). QBCore/Qbox/ESX, ox or qb inventory (ESX requires ox_inventory). Features: autofill from nearest player, read-only copies, auto numbering, DB archive (`/govrecords`). Add the three items above, then `ensure PixelGovRecords`.
